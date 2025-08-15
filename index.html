@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economic Impact of Obesity: A Comparative Analysis (USA vs. UK)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 60vh;
+            width: 80vw;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-center text-gray-900">Economic Impact of Obesity: A Comparative Analysis</h1>
+            <p class="text-center text-lg text-gray-600 mt-2">United States vs. United Kingdom</p>
+            <p class="text-center text-md text-gray-500 mt-2">By Luqman Bin Fahad</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+
+        <!-- Abstract Section -->
+        <section id="abstract" class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-700">Abstract</h2>
+            <p class="text-gray-700 leading-relaxed">
+                Obesity imposes a substantial economic burden on healthcare systems worldwide. This study compares healthcare expenditure trends related to obesity in the United States (USA) and the United Kingdom (UK) from 2000 to 2021. Using data from the World Health Organization (WHO) Global Health Observatory and OECD Health Statistics, we analyze historical trends, calculate percentage differences, compute compound annual growth rates (CAGR), and forecast future spending from 2023 to 2030. The USA exhibits a higher cost per obesity percentage point ($284.58) compared to the UK ($209.54), a 35.81% difference. Visualizations and forecasts highlight persistent disparities, underscoring the need for targeted interventions.
+            </p>
+        </section>
+
+        <!-- Key Findings Section -->
+        <section id="key-findings" class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-center text-indigo-700">Key Findings at a Glance</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-900">Higher US Costs</h3>
+                    <p class="text-4xl font-bold text-indigo-600 my-2">35.81%</p>
+                    <p class="text-gray-600">The cost per obesity percentage point is significantly higher in the USA compared to the UK.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-900">USA CAGR</h3>
+                    <p class="text-4xl font-bold text-indigo-600 my-2">5.2%</p>
+                    <p class="text-gray-600">Compound Annual Growth Rate of obesity-related costs (2000-2021).</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-900">UK CAGR</h3>
+                    <p class="text-4xl font-bold text-indigo-600 my-2">3.8%</p>
+                    <p class="text-gray-600">Compound Annual Growth Rate of obesity-related costs (2000-2021).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Charts Section -->
+        <section id="charts" class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-center text-indigo-700">Interactive Visualizations</h2>
+            
+            <!-- Tabs for switching charts -->
+            <div class="mb-4 border-b border-gray-200">
+                <ul class="flex flex-wrap -mb-px text-sm font-medium text-center" id="myTab" data-tabs-toggle="#myTabContent" role="tablist">
+                    <li class="mr-2" role="presentation">
+                        <button class="inline-block p-4 border-b-2 rounded-t-lg" id="expenditure-tab" data-tabs-target="#expenditure" type="button" role="tab" aria-controls="expenditure" aria-selected="false">Expenditure Per Capita</button>
+                    </li>
+                    <li class="mr-2" role="presentation">
+                        <button class="inline-block p-4 border-b-2 rounded-t-lg" id="correlation-tab" data-tabs-target="#correlation" type="button" role="tab" aria-controls="correlation" aria-selected="false">Correlation</button>
+                    </li>
+                    <li class="mr-2" role="presentation">
+                        <button class="inline-block p-4 border-b-2 rounded-t-lg" id="spending-tab" data-tabs-target="#spending" type="button" role="tab" aria-controls="spending" aria-selected="false">Spending Difference</button>
+                    </li>
+                    <li role="presentation">
+                        <button class="inline-block p-4 border-b-2 rounded-t-lg" id="forecast-tab" data-tabs-target="#forecast" type="button" role="tab" aria-controls="forecast" aria-selected="false">Forecast (2023-2030)</button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="myTabContent">
+                <div class="hidden p-4 rounded-lg bg-gray-50" id="expenditure" role="tabpanel" aria-labelledby="expenditure-tab">
+                    <div class="chart-container mx-auto" style="height:50vh; width:100%">
+                        <canvas id="expenditureChart"></canvas>
+                    </div>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50" id="correlation" role="tabpanel" aria-labelledby="correlation-tab">
+                     <div class="chart-container mx-auto" style="height:50vh; width:100%">
+                        <canvas id="correlationChart"></canvas>
+                    </div>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50" id="spending" role="tabpanel" aria-labelledby="spending-tab">
+                    <div class="chart-container mx-auto" style="height:50vh; width:100%">
+                        <canvas id="spendingChart"></canvas>
+                    </div>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50" id="forecast" role="tabpanel" aria-labelledby="forecast-tab">
+                    <div class="chart-container mx-auto" style="height:50vh; width:100%">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discussion and Conclusion -->
+        <section id="discussion" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-700">Discussion</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    The USA’s higher costs reflect its privatized healthcare system, contrasting with the UK’s NHS. The 35.81% gap and widening forecasts highlight the urgency for policy interventions, such as prevention programs. Limitations include potential in-direct cost underestimation.
+                </p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-700">Conclusion</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    The USA faces a 35.81% higher cost per obesity percentage point than the UK, with forecasts indicating a persistent gap. Future research should evaluate intervention efficacy.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-8 py-6 border-t">
+        <div class="container mx-auto px-6 text-center text-gray-600">
+            <p class="font-semibold">Data Sources:</p>
+            <p>World Health Organization (WHO) Global Health Observatory</p>
+            <p>OECD Health Statistics</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for charts based on the research paper
+        const years = Array.from({length: 22}, (_, i) => 2000 + i); // 2000-2021
+        const usaExpenditure = [4600, 5100, 5600, 6100, 6600, 7100, 7600, 8000, 8200, 8300, 8600, 8800, 9100, 9400, 9800, 10200, 10500, 10800, 11000, 11500, 11800, 12000];
+        const ukExpenditure = [2200, 2400, 2800, 3200, 3600, 3700, 4200, 4500, 4200, 4000, 4200, 4400, 4600, 4800, 4200, 4000, 4100, 4200, 4500, 4900, 5200, 5800];
+        const usaObesity = [28.12, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 39.5, 40, 40.5, 41, 41.2, 41.5, 41.8, 42, 42.1, 42.21];
+        const ukObesity = [19.59, 20.5, 21.5, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.3, 26.5, 26.8, 27, 27.1, 27.2, 27.2, 27.3, 27.3, 27.35, 27.39];
+
+        // Chart 1: Healthcare Expenditure Per Capita
+        new Chart(document.getElementById('expenditureChart'), {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [{
+                    label: 'USA Historical',
+                    data: usaExpenditure,
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                    fill: false,
+                    tension: 0.1
+                }, {
+                    label: 'UK Historical',
+                    data: ukExpenditure,
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Healthcare Expenditure Per Capita (USA vs. UK)', font: { size: 18 } },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    x: { title: { display: true, text: 'Year' } },
+                    y: { title: { display: true, text: 'Expenditure (US$)' } }
+                }
+            }
+        });
+
+        // Chart 2: Correlation
+        new Chart(document.getElementById('correlationChart'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'USA',
+                    data: usaObesity.map((val, index) => ({x: val, y: usaExpenditure[index]})),
+                    backgroundColor: 'rgba(239, 68, 68, 0.7)'
+                }, {
+                    label: 'UK',
+                    data: ukObesity.map((val, index) => ({x: val, y: ukExpenditure[index]})),
+                    backgroundColor: 'rgba(59, 130, 246, 0.7)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Correlation: Obesity Prevalence vs Healthcare Expenditure', font: { size: 18 } }
+                },
+                scales: {
+                    x: { title: { display: true, text: 'Obesity Prevalence (%)' } },
+                    y: { title: { display: true, text: 'Healthcare Expenditure per Capita (US$)' } }
+                }
+            }
+        });
+
+        // Chart 3: Spending Difference
+        new Chart(document.getElementById('spendingChart'), {
+            type: 'bar',
+            data: {
+                labels: ['USA', 'UK'],
+                datasets: [{
+                    label: 'Cost per Obesity Percentage Point (US$)',
+                    data: [284.58, 209.54],
+                    backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(251, 146, 60, 0.8)'],
+                    borderColor: ['rgba(59, 130, 246, 1)', 'rgba(251, 146, 60, 1)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Obesity-Related Spending: USA vs. UK', font: { size: 18 } },
+                    legend: { display: false },
+                     annotation: {
+                        annotations: {
+                            label1: {
+                                type: 'label',
+                                xValue: 'USA',
+                                yValue: 260,
+                                content: ['USA is 35.81%', 'higher than UK'],
+                                font: {
+                                    size: 14
+                                },
+                                backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                                borderColor: 'black',
+                                borderWidth: 1,
+                                borderRadius: 6
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Cost per Obesity Percentage Point (US$)' }
+                    },
+                    x: {
+                         title: { display: true, text: 'Country' }
+                    }
+                }
+            }
+        });
+
+        // Chart 4: Forecast
+        const forecastYears = [2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030];
+        const usaForecast = [12300, 12600, 12900, 13200, 13500, 13800, 14100, 14400];
+        const ukForecast = [5900, 6000, 6100, 6200, 6300, 6400, 6500, 6600];
+        new Chart(document.getElementById('forecastChart'), {
+            type: 'line',
+            data: {
+                labels: forecastYears,
+                datasets: [{
+                    label: 'USA Forecast',
+                    data: usaForecast,
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderDash: [5, 5],
+                    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                    fill: false,
+                    tension: 0.1
+                }, {
+                    label: 'UK Forecast',
+                    data: ukForecast,
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderDash: [5, 5],
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { display: true, text: 'Forecasted Healthcare Expenditure Trends (2023-2030)', font: { size: 18 } },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    x: { title: { display: true, text: 'Year' } },
+                    y: { title: { display: true, text: 'Expenditure (US$)' } }
+                }
+            }
+        });
+
+        // Tab functionality
+        const tabElements = [
+            { id: 'expenditure-tab', target: '#expenditure' },
+            { id: 'correlation-tab', target: '#correlation' },
+            { id: 'spending-tab', target: '#spending' },
+            { id: 'forecast-tab', target: '#forecast' },
+        ];
+
+        const tabOptions = {
+            defaultTab: 'expenditure-tab',
+            activeClasses: 'text-indigo-600 border-indigo-600',
+            inactiveClasses: 'text-gray-500 hover:text-gray-600 hover:border-gray-300 border-transparent',
+        };
+        
+        // Set default active tab
+        document.getElementById('expenditure-tab').classList.add(...tabOptions.activeClasses.split(' '));
+        document.getElementById('expenditure-tab').classList.remove(...tabOptions.inactiveClasses.split(' '));
+        document.querySelector('#expenditure').classList.remove('hidden');
+
+
+        tabElements.forEach(tab => {
+            const tabEl = document.getElementById(tab.id);
+            const targetEl = document.querySelector(tab.target);
+
+            tabEl.addEventListener('click', () => {
+                // Hide all tab content
+                tabElements.forEach(t => {
+                    document.querySelector(t.target).classList.add('hidden');
+                    document.getElementById(t.id).classList.remove(...tabOptions.activeClasses.split(' '));
+                    document.getElementById(t.id).classList.add(...tabOptions.inactiveClasses.split(' '));
+                });
+                
+                // Show the clicked tab's content
+                targetEl.classList.remove('hidden');
+                tabEl.classList.add(...tabOptions.activeClasses.split(' '));
+                tabEl.classList.remove(...tabOptions.inactiveClasses.split(' '));
+            });
+        });
+
+    </script>
+</body>
+</html>
